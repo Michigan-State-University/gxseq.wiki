@@ -18,10 +18,33 @@ cp config/sunspot.yml.sample config/sunspot.yml
 # Install Gems
 bundle install
 ```
+
 ```bash
 # set up database tables and default user
 rake db:migrate
 ```
+```bash
+# start the index server
+rake sunspot:solr:start
+```
+
+```bash
+# start the background job manager
+# if you plan to convert wig or bam to bigWig
+script/delayed_job start
+# or script/delayed_job start -n 4 
+# for 4 workers
+```
+
+```bash
+# start the application server
+rails server 
+```
+
+Navigate to http://127.0.0.1:3000/ and login with default credentials
+
+user: admin
+pass: secret
 
 ### Configuration
 
