@@ -9,13 +9,13 @@ First, download and extract the code, then navigate to the root directory
 
 The application is configured using settings files in the config/ directory. Most setting files are YAML formatted: *.yml. Example files are provided as *.yml.sample. You must create each of the following setting files. Simply copy the sample files for a quick start.
 
-- settings.yml
+- _settings.yml_
 Application specific configuration settings are placed in this file including locations for third party binaries and administrator information.
 
-- database.yml
+- _database.yml_
 The database settings are used to connect to RDBMS for persistent storage. Default settings work with the SQLite database. Options for MySQL, PostgreSQL, Oracle and others are documented by their respective Ruby on Rails adapters.
 
-- ldap.yml
+- _ldap.yml_
 If you want to integrate your AD/LDAP user directory you can set that up with ldap.yml. Your user directory will be contacted first with user credentials and should rely on a secure connection. You can have remote users mixed with locally created users. If you are not using directory authentication leave the sample file as is.
 
 - sunspot.yml
