@@ -56,8 +56,8 @@ Apache Solr: http://lucene.apache.org/solr/ is the backend for text searching in
 
 This application was developed using Solr 3.6.2 and Solr 3.2 or greater is required for all functionality to work.
 
-Text search is performed with the dismax parser. Solr configuration is present in /solr/conf/
-schema.xml(l. 65-75)
+Text search is performed with the dismax parser. Solr configuration is present in:
+/solr/conf/schema.xml(l. 65-75)
 -Case insensitive indexing
 -Synonyms are stored in synonyms.txt
 -Tokens are min 1 max 15, from the front
