@@ -18,8 +18,7 @@ bundle install
 rake db:migrate
 ```
 ```bash
-# start the background job manager if you plan to convert wig or bam to bigWig
-#'script/delayed_job start -n 4' for 4 workers
+# start the background job manager
 script/delayed_job start
 # start the index server
 rake sunspot:solr:start
@@ -32,7 +31,7 @@ Navigate to http://127.0.0.1:3000/ and login with default credentials
 user: admin
 pass: secret
 
-### Configuration
+### Configuration Details
 
 The application is configured using settings files in the config/ directory. Most setting files are YAML formatted: *.yml. Example files are provided as *.yml.sample. You must create each of the following setting files. Simply copy the sample files for a quick start.
 
@@ -51,8 +50,14 @@ Sunspot is used to communicate with a Solr instance for text indexing and advanc
 - _application.rb_
 The application will send mail to administrators when errors occur. To register your e-mail update the :exception_recipients line in application.rb to include your e-mail.
 
-### Database Migration
-Setting up the database requires running a migration task on the command line.
+### Background Job Details
+Some of the long running tasks are sent to Delayed Job: https://github.com/collectiveidea/delayed_job for background processing (smoothing, conversion, etc..)
+
+At least one background worker must be running on the server. To start delayed job:
+>RAILS_ENV=production script/delayed_job start
+
+For multiple workers:
+>RAILS_ENV=production script/delayed_job start -n 3
 
 
 
