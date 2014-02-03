@@ -9,5 +9,5 @@ First Download and extract the code, then navigate to the root directory
 
 The application is configured using settings files in the config/ directory. The settings files are YAML formatted: *.yml. Example files are provided as *.yml.sample. You must create each of the following setting files. Copy the sample file to start.
 
-# - settings.yml
+#### settings.yml
 
