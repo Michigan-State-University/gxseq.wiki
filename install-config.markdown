@@ -12,21 +12,17 @@ cp config/settings.yml.sample config/settings.yml
 cp config/database.yml.sample config/database.yml
 cp config/ldap.yml.sample config/ldap.yml
 cp config/sunspot.yml.sample config/sunspot.yml
-
 # Install Gems
 bundle install
-
 # set up database tables and default user
 rake db:migrate
 ```
 ```bash
 # start the background job manager if you plan to convert wig or bam to bigWig
+#'script/delayed_job start -n 4' for 4 workers
 script/delayed_job start
-# or 'script/delayed_job start -n 4' for 4 workers
-
 # start the index server
 rake sunspot:solr:start
-
 # start the application server
 rails server 
 ```
