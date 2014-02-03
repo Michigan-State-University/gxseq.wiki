@@ -2,8 +2,15 @@
 The Genome Suite is a standard Ruby on Rails application. It can be run locally on a mac or linux computer. Deploying a production ruby on rails application is beyond the scope of this document. See http://rubyonrails.org/deploy
 
 ## Quick start for personal use, testing and development
+The following commands will get you up and running. First, download and extract the code, then navigate to the root directory
 
-First, download and extract the code, then navigate to the root directory
+```bash
+cp config/settings.yml.sample config/settings.yml
+cp config/database.yml.sample config/database.yml
+cp config/ldap.yml.sample config/ldap.yml
+cp config/sunspot.yml.sample config/sunspot.yml
+```
+
 
 ### Configuration
 
@@ -18,12 +25,14 @@ The database settings are used to connect to RDBMS for persistent storage. Defau
 - _ldap.yml_
 If you want to integrate your AD/LDAP user directory you can set that up with ldap.yml. Your user directory will be contacted first with user credentials and should rely on a secure connection. You can have remote users mixed with locally created users. If you are not using directory authentication leave the sample file as is.
 
-- sunspot.yml
+- _sunspot.yml_
 Sunspot is used to communicate with a Solr instance for text indexing and advanced search queries. The default settings work with a local instance. If you install a production solr instance set the host port and path here.
 
-- application.rb
+- _application.rb_
 The application will send mail to administrators when errors occur. To register your e-mail update the :exception_recipients line in application.rb to include your e-mail.
 
+### Database Migration
+Setting up the database requires running a migration task on the command line.
 
 
 
