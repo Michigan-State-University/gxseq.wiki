@@ -29,11 +29,9 @@ rake sunspot:solr:start
 ```
 
 ```bash
-# start the background job manager
-# if you plan to convert wig or bam to bigWig
+# start the background job manager if you plan to convert wig or bam to bigWig
 script/delayed_job start
-# or script/delayed_job start -n 4 
-# for 4 workers
+# or 'script/delayed_job start -n 4' for 4 workers
 ```
 
 ```bash
