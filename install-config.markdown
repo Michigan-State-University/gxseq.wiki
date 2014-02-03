@@ -1,16 +1,22 @@
 # Installation
 The Genome Suite is a standard Ruby on Rails application. It can be run locally on a mac or linux computer. Deploying a production ruby on rails application is beyond the scope of this document. See http://rubyonrails.org/deploy
 
+To run the application you must have a working ruby interpreter and rubygems installed. We recommend using RVM for environment managment. http://rvm.io/
+
 ## Quick start for personal use, testing and development
 The following commands will get you up and running. First, download and extract the code, then navigate to the root directory
 
 ```bash
+# Set up the default configuration files
 cp config/settings.yml.sample config/settings.yml
 cp config/database.yml.sample config/database.yml
 cp config/ldap.yml.sample config/ldap.yml
 cp config/sunspot.yml.sample config/sunspot.yml
 ```
-
+```bash
+# Install Gems
+bundle install
+```
 
 ### Configuration
 
