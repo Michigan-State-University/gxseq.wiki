@@ -13,9 +13,14 @@ cp config/database.yml.sample config/database.yml
 cp config/ldap.yml.sample config/ldap.yml
 cp config/sunspot.yml.sample config/sunspot.yml
 ```
+
 ```bash
 # Install Gems
 bundle install
+```
+```bash
+# set up database tables and default user
+rake db:migrate
 ```
 
 ### Configuration
