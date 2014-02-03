@@ -50,7 +50,33 @@ Sunspot is used to communicate with a Solr instance for text indexing and advanc
 - _application.rb_
 The application will send mail to administrators when errors occur. To register your e-mail update the :exception_recipients line in application.rb to include your e-mail.
 
+### Sunspot Index Details
+
+Apache Solr: http://lucene.apache.org/solr/ is the backend for text searching in the application. It is a Java application that must be running separately on the server.
+
+This application was developed using Solr 3.6.2 and Solr 3.2 or greater is required for all functionality to work. The sunspot_solr gem is installed for simple solr deployment. If you are going to use this Solr instance, it must be upgraded or, the search functions will fail. https://github.com/sunspot/sunspot/wiki/Upgrading-sunspot_solr-Solr-Instance
+
+Text search is performed with the dismax parser. Solr configuration is present in /solr/conf/
+schema.xml(l. 65-75)
+-Case insensitive indexing
+-Synonyms are stored in synonyms.txt
+-Tokens are min 1 max 15, from the front
+
+solrconfig.xml (l. 485)
+-100% of search terms must match
+
+It is important to secure the solr index server from outside users. Block access to the solr port (default 8982, see solrconfig.xml) 
+http://wiki.apache.org/solr/SolrSecurity
+
+Start the index with: 
+>rake sunspot:solr:start
+
+Build the index (one time) with:
+>rake sunspot:reindex
+
+
 ### Background Job Details
+
 Some of the long running tasks are sent to Delayed Job: https://github.com/collectiveidea/delayed_job for background processing (smoothing, conversion, etc..)
 
 At least one background worker must be running on the server. To start delayed job:
