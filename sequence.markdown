@@ -47,11 +47,11 @@ If no strain_id is available thats okay, it will default to the species_id.
 		
 For expression data you need a feature for every sequence, say an mRNA or Gene. A Genbank might have these already but Fasta will not
 	
-        --add_entry_feature 'mRNA'
+        --add_entry_feature "mRNA"
 
 Fasta does not define the division or molecule type either. The load will fail with several options displayed to choose from. You might use "HTC - unfinished high-throughput cDNA sequencing" and "mRNA - A cDNA sequence derived from mRNA"
 
-        --division 'HTC' --molecule_type 'mRNA'
+        --division 'HTC' --molecule_type "mRNA"
 	
 You might want to clean up the contig names from your assembly. Supply a prefix to renumber_contigs and they will be numbered sequentially. This outputs your prefix + 6 digit renumber .i.e   Prefix000001, Prefix999001
 
@@ -59,7 +59,7 @@ You might want to clean up the contig names from your assembly. Supply a prefix 
 
 The default source for all annotaitons is "EMBL/GenBank/SwissProt". If your sequence is from a custom assembly or different database give it a custom source. Source names are displayed in the app and used to distinguish annotation sets
 
-        --source_name 'LabName'
+        --source_name "LabName"
 
 The verbose output might be too much information for a transcriptome. You can supply show_percent to get a simple progress meter instead
 
