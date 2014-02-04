@@ -30,6 +30,7 @@ For more information about each sequence as it's loaded use the verbose flag
 
 To control the version and species information use --species_id, --strain_id and --version
 For a list of options run
+
 ```bash
 thor sequence:help load
 ```
