@@ -17,3 +17,14 @@ Then add a concordance set to the assembly. Give it an appropriate name
 You can list stored concordance sets to get more information
 
 	thor concordance:list
+
+## Loading Samples
+
+Samples can be loaded through the UI or command line.
+
+To use thor you must supply a sample type, unique name, assembly_id and concordance_set_id
+
+	thor sample:create --data Bam:path/to/myfile.bam --name 'sample_1' --type RnaSeq --assembly_id 3 --concordance_set_id 5
+	
+You can also add a description or group name
+	--description 'tissue dpa' --group 'MyGroup'
