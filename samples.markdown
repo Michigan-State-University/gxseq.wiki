@@ -27,4 +27,5 @@ To use thor you must supply a sample type, unique name, assembly_id and concorda
 	thor sample:create --data Bam:path/to/myfile.bam --name 'sample_1' --type RnaSeq --assembly_id 3 --concordance_set_id 5
 	
 You can also add a description or group name
+
 	--description 'tissue dpa' --group 'MyGroup'
