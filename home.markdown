@@ -1,4 +1,4 @@
-## GS Admin Guides
+## Administrator Documentation
 
 [Installation and Configuration] (install-config)
 
