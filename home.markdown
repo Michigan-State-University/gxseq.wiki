@@ -8,9 +8,9 @@
 
 [Adding Blast Databases] (blast)
 
-[Loading ChIP-Seq peak data](peaks)
+[Loading ChIP-Seq peak data](peaks) TODO
 
-[Integrating with KBase Storage] (kbase)
+[Integrating with KBase Storage] (kbase) TODO
 
 ## General Process for New Data
 1. Load Sequence
