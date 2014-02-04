@@ -12,7 +12,7 @@ First find out the assembly id for your species / strain / version
 		
 Then add a concordance set to the assembly. Give it an appropriate name
 
-	thor concordance:load sequence_file.fa.concordance --assembly_id 2 --name 'labIds'
+	thor concordance:load sequence_file.fa.concordance --assembly_id 2 --name "labIds"
 
 You can list stored concordance sets to get more information
 
