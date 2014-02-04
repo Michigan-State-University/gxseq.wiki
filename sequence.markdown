@@ -51,7 +51,7 @@ For expression data you need a feature for every sequence, say an mRNA or Gene. 
 
 Fasta does not define the division or molecule type either. The load will fail with several options displayed to choose from. You might use "HTC - unfinished high-throughput cDNA sequencing" and "mRNA - A cDNA sequence derived from mRNA"
 
-        --division 'HTC' --molecule_type "mRNA"
+        --division "HTC" --molecule_type "mRNA"
 	
 You might want to clean up the contig names from your assembly. Supply a prefix to renumber_contigs and they will be numbered sequentially. This outputs your prefix + 6 digit renumber .i.e   Prefix000001, Prefix999001
 
@@ -71,4 +71,4 @@ If you are adding a new Version of an existing species/strain you need to make s
 
 Final Transcriptome Load line for a custom E. Coli MG1655 assembly
 
-        thor sequence:load sequence_file.fa --transcriptome --species_id 444 --strain_id 442828 --add_entry_feature 'mRNA' --division 'HTC'  --molecule_type 'mRNA' --renumber-contigs M01 --source 'LabName' --show_percent
+        thor sequence:load sequence_file.fa --transcriptome --species_id 444 --strain_id 442828 --add_entry_feature "mRNA" --division "HTC"  --molecule_type "mRNA" --renumber-contigs "M01" --source 'LabName' --show_percent
