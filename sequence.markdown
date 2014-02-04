@@ -19,3 +19,14 @@ thor taxonomy:find "MG1655"
 		0)	442828	no rank	Escherichia coli MG1655	synonym
 		1)	442828	no rank	Escherichia coli str. K-12 substr. MG1655	scientific name
 ```
+
+## Loading a Genome
+It is pretty simple to load a genome from a Genbank file.
+
+```bash
+thor sequence:load my_genome.gbk
+```
+For more information about each sequence as it's loaded use the verbose flag
+```
+thor sequence:load my_genome.gbk --verbose
+```
