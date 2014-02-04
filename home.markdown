@@ -44,11 +44,15 @@ NAMES=$(find ./dir/ -name "*bam" | xargs)
 
 Get SubString of name
 
-        ${string:start:length}
+```bash
+${string:start:length}
+```
 
 Split directory off name
 
-        SUBSTR=`echo $x |cut -d '/' -f 8`
+```bash
+SUBSTR=`echo $x |cut -d '/' -f 8`
+```
 
 Load Multiple Samples and Expression
 
