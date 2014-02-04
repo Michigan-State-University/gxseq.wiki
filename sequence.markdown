@@ -23,7 +23,7 @@ thor taxonomy:find "MG1655"
 ## Loading a Genome
 It is pretty simple to load a genome from a Genbank file.
 
- thor sequence:load my_genome.gbk --verbose
+        thor sequence:load my_genome.gbk --verbose
 
 
 To control the version and species information use --species_id, --strain_id and --version
