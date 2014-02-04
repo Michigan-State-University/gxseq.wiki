@@ -24,9 +24,12 @@ thor taxonomy:find "MG1655"
 It is pretty simple to load a genome from a Genbank file.
 
 ```bash
-thor sequence:load my_genome.gbk
+thor sequence:load my_genome.gbk --verbose
 ```
 For more information about each sequence as it's loaded use the verbose flag
-```
-thor sequence:load my_genome.gbk --verbose
+
+To control the version and species information use --species_id, --strain_id and --version
+For a list of options run
+```bash
+thor sequence:help load
 ```
