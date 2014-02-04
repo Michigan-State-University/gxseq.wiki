@@ -1,23 +1,47 @@
 [Installation and Configuration] (install-config)
 
-----------------
-General Process for New Data
-----------------
-Load Sequence
--Identify Species and Load new Assembly (Genome/Transcriptome) =>  taxonomy:find, sequence:load
--Load Concordance Set for new Assembly => concordance:load
+## General Process for New Data
+1. Load Sequence
+    - taxonomy:find
+    - sequence:load
+2. Load Concordance Set for new Assembly
+    - concordance:load
+3. Identify/Create BlastDatabase
+    - assembly:list
+    - blast:list_db
+    - blast:create_db
+4. Load Blast Report
+    - blast:create_run
+5. Restart After blast report load (cache needs reset)
+    - touch tmp/restart.txt
+6. Dump blast database
+    - sequence:dump_features
+    - formatdb -i file -p F -o T  (in lib/data/blastdb)
+7. Load Samples
+    - group:list
+    - sample:create
+    - expression:load
 
-If Transcriptome Load Blast
--Identify/Create BlastDatabase => assembly:list, blast:list_db, blast:create_db
--Load Blast Report(s) => blast:create_run
--- Restart Prod After blast report load (Class cache for blasts needs reload)
--dump blast db => sequence:dump_features
---formatdb -i file -p T/F -o T  (in lib/data/blastdb)
+## Common Commands
 
-Load Samples
--Identify/Create Group => group:list, UI
--Load Samples => sample:create
--load Expression => expression:load
+- Print bam Names in Dir
+
+	ls ./ | grep "bam" | awk '{gsub(".bam","");print $0}' | xargs
+	
+- Load Multiple Samples and Expression
+	
+	LIBS="one two three";  	//All sample names minus '.bam' '.csv'
+	ASM_ID=1001;  			//Assembly id
+	CONCORD_ID=1001;		//Sample concordance id
+	CONCORD_FILE=concordance.txt; //Concordance file for expression
+	C_COL=5; //Counts column in csv
+	U_COL=4; //Unique counts column
+	
+	for x in $LIBS; do echo $x; thor sample:create -t RnaSeq -n $x -a $ASM_ID -c $CONCORD_ID -g "admin" -f Bam:./$x.bam; thor expression:load ./$x.csv -e $x -a $ASM_ID -f 'Mrna' -u $U_COL -c $C_COL -n 2 -h -d $CONCORD_FILE --no_index; done
+ 
+- Run a blastx
+
+	blastall -p blastx -d /data/blastdb/swissprot -i contigs.fasta -e 10e-10 -o uniprot.xml -v 25 -b 25 -a 8 -m 7 -V F -f 14 -F "m S" &
 
 [Adding new Assemblies] (sequence)
 
