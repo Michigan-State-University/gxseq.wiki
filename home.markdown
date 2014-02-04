@@ -38,7 +38,7 @@
 
 Print bam Names in Dir
 
-	NAMES=$(find ./dir/ -name "*bam" | xargs)
+```bashNAMES=$(find ./dir/ -name "*bam" | xargs)```
 
 Get SubString of name
 
