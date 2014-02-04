@@ -1,0 +1,19 @@
+# Sample Data
+
+## Loading A Concordance Set
+
+A default concordance set will be created using sequence accessions. If your sample data is not correlated to the sequence accession, you need to load a new Concordance Set. An Assembly can have multiple Concordance Sets. They are assigned to each sample to manage id references.
+
+If you use the --prefix option the sequence loader will generate a concordance file. The file is a simple tab-delimited format with one line per sequence and two columns: OutsideSampleId	DatabaseAccession
+
+First find out the assembly id for your species / strain / version
+
+	thor assembly:list
+		
+Then add a concordance set to the assembly. Give it an appropriate name
+
+	thor concordance:load sequence_file.fa.concordance --assembly_id 2 --name 'labIds'
+
+You can list stored concordance sets to get more information
+
+	thor concordance:list
