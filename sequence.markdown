@@ -13,7 +13,7 @@ thor taxonomy:find "Escherichia coli" --rank 'species'
 		0)	444	species	Escherichia coli	scientific name
 
 # Try to find a strain also
-	thor taxonomy:find "MG1655"
+thor taxonomy:find "MG1655"
 	
 	-	-	TaxonID	Rank	Name	Name Class
 		0)	442828	no rank	Escherichia coli MG1655	synonym
