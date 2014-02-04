@@ -23,7 +23,6 @@ thor taxonomy:find "MG1655"
 ## Loading a Genome
 It is pretty simple to load a genome from a Genbank file.
 
-```bash
 thor sequence:load my_genome.gbk --verbose
 ```
 
@@ -38,14 +37,13 @@ thor sequence:help load
 
 Transcriptomes generally need more user input. Here are the command line in parts.
 
--The --transcriptome flag is used to distinguish between Genome and Transcriptome in the listing 
--A Transcriptome is probably in Fasta format so it would start something like this
+The --transcriptome flag is used to distinguish between Genome and Transcriptome in the listing 
+A Transcriptome is probably in Fasta format so it would start something like this
 
-	thor sequence:load transcriptome_sequence_file.fa --transcriptome
+        thor sequence:load transcriptome_sequence_file.fa --transcriptome
 
-- Now add the species and/or strain information
-- A Genbank file should define this but Fasta will not
-- If no strain_id is available thats okay, it will default to the species_id.
+Now add the species and/or strain information. A Genbank file should define this but Fasta will not.
+If no strain_id is available thats okay, it will default to the species_id.
 
 	--species_id 444 --strain_id 442828
 		
