@@ -49,6 +49,7 @@ Split directory off name
         SUBSTR=`echo $x |cut -d '/' -f 8`
 
 Load Multiple Samples and Expression
+
 ```bash	
 	LIBS="one two three";  	//All sample names minus '.bam' '.csv'
 	ASM_ID=1001;  			//Assembly id
