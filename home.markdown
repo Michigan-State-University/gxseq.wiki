@@ -1,4 +1,16 @@
+## GS Admin Guides
+
 [Installation and Configuration] (install-config)
+
+[Adding new Assemblies] (sequence)
+
+[Loading samples (Bam/Wig/VCF)](samples)
+
+[Adding Blast Databases] (blast)
+
+[Loading ChIP-Seq peak data](peaks)
+
+[Integrating with KBase Storage] (kbase)
 
 ## General Process for New Data
 1. Load Sequence
@@ -24,11 +36,11 @@
 
 ## Common Commands
 
-- Print bam Names in Dir
+Print bam Names in Dir
 
 	ls ./ | grep "bam" | awk '{gsub(".bam","");print $0}' | xargs
 	
-- Load Multiple Samples and Expression
+Load Multiple Samples and Expression
 	
 	LIBS="one two three";  	//All sample names minus '.bam' '.csv'
 	ASM_ID=1001;  			//Assembly id
@@ -39,19 +51,10 @@
 	
 	for x in $LIBS; do echo $x; thor sample:create -t RnaSeq -n $x -a $ASM_ID -c $CONCORD_ID -g "admin" -f Bam:./$x.bam; thor expression:load ./$x.csv -e $x -a $ASM_ID -f 'Mrna' -u $U_COL -c $C_COL -n 2 -h -d $CONCORD_FILE --no_index; done
  
-- Run a blastx
+Run a blastx
 
 	blastall -p blastx -d /data/blastdb/swissprot -i contigs.fasta -e 10e-10 -o uniprot.xml -v 25 -b 25 -a 8 -m 7 -V F -f 14 -F "m S" &
 
-[Adding new Assemblies] (sequence)
-
-[Loading samples (Bam/Wig/VCF)](samples)
-
-[Adding Blast Databases] (blast)
-
-[Loading ChIP-Seq peak data](peaks)
-
-[Integrating with KBase Storage] (kbase)
 
 
 
