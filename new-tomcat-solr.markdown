@@ -25,7 +25,6 @@ rm -r  /opt/solr/new_x/solr/data/
 Change the data location in solrconfig.xml
 
 ```bash
-
 vi /opt/solr/new_x/solr/conf/solrconfig.xml
 ```
 
@@ -38,12 +37,11 @@ vi /opt/solr/new_x/solr/conf/solrconfig.xml
 Create new tomcat config
 
 ```bash
- cp /opt/solr/new_x/solr/solr-example.xml /opt/solr/new_x/solr/new-x.xml
- vi new_x.xml
+cp /opt/solr/new_x/solr/solr-example.xml /opt/solr/new_x/solr/new-x.xml
+vi new_x.xml
 ```
 
 ```
-# update
   docBase="/opt/solr/example/solr/apache-solr-3.6.2.war"
   value="/opt/solr/example/solr"
 ```
