@@ -20,31 +20,26 @@ Trim Sequence
 
 - Export trimmed reads from CLC
 
-- Create a subset or perform digital normalization on large data.
+- Create a subset for large volume.
 
-        - Export Fastq for each trimmed sample
-        - Split fastq files into each pair: (use zgrep for compressed fq)
+```bash
+# Export Fastq for each trimmed sample
+# Split fastq files into each pair: (use zgrep for compressed fq)
+LIBS=\"lib1 lib2\"
 
-        ```bash
-         LIBS=\"lib1 lib2\"
-
-         #Casava 1.5-1.7: 
-         @for lib in $LIBS; do grep -A 3 \"1:N\" $lib | grep -v \"^\\-\\-$\" > \"$lib\"_p1.fastq & grep -A 3 \"2:N\" $lib | grep -v \"^\\-\\-$\" > \"$lib\"_p2.fastq & done@
+#Casava 1.5-1.7: 
+@for lib in $LIBS; do grep -A 3 \"1:N\" $lib | grep -v \"^\\-\\-$\" > \"$lib\"_p1.fastq & grep -A 3 \"2:N\" $lib | grep -v \"^\\-\\-$\" > \"$lib\"_p2.fastq & done@
  
-         #Casava 1.8+: 
-         @for lib in $LIBS; do grep -A 3 \"/1\" $lib | grep -v \"^\\-\\-$\" | pigz -9 > \"$lib\"_p1.fq.gz & grep -z -A 3 \"/2\" $lib | grep -v \"^\\-\\-$\" | pigz -9 > \"$lib\"_p2.fq.gz & done@
-        ```
-        - Select 10M reads assuming 4 line fq format
+#Casava 1.8+: 
+@for lib in $LIBS; do grep -A 3 \"/1\" $lib | grep -v \"^\\-\\-$\" | pigz -9 > \"$lib\"_p1.fq.gz & grep -z -A 3 \"/2\" $lib | grep -v \"^\\-\\-$\" | pigz -9 > \"$lib\"_p2.fq.gz & done@
+        
+#Select 10M reads assuming 4 line fq format
+head -40000000 file_p1 > subset_file_p1
 
-        ```bash
-         head -40000000 file_p1 > subset_file_p1
-        ```
-        - Concatenate left (p1) and right (p2) into two files
-
-        ```bash
-         cat *_p1 > species_p1.fq
-         cat *_p2 > species_p2.fq
-        ```
+#Concatenate left (p1) and right (p2) into two files
+cat *_p1 > species_p1.fq
+cat *_p2 > species_p2.fq
+```
 
 - Start trinity run (stranded) - remove SS_lib_type for non stranded
 
