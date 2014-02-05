@@ -4,7 +4,7 @@ This guide shows an example pipeline to analyze RNA-Seq samples using the CLC-Ge
 
 ## DeNovo RNA-Seq analysis with CLC (and Trinity)
 
-### Trimming
+### 1. Trimming
 
 Import Illumina sequences (100bp, paired end, stranded) to CLC
 > File -> Import -> Illumina
@@ -16,61 +16,59 @@ Trim Sequence
 * Remove 5' Terminal nucleotides (6 or 15)
 * Discard reads below length (50)
 
-### Create a subset
+### 2a. Assemble with Trinity
 
-1. Export Fastq for each trimmed sample
-2. Split fastq files into each pair: (use zgrep for compressed fq)
+- Export trimmed reads from CLC
 
-```bash
- LIBS=\"lib1 lib2\"
+- Create a subset or perform digital normalization on large data.
 
- #Casava 1.5-1.7: 
- @for lib in $LIBS; do grep -A 3 \"1:N\" $lib | grep -v \"^\\-\\-$\" > \"$lib\"_p1.fastq & grep -A 3 \"2:N\" $lib | grep -v \"^\\-\\-$\" > \"$lib\"_p2.fastq & done@
+        - Export Fastq for each trimmed sample
+        - Split fastq files into each pair: (use zgrep for compressed fq)
+
+        ```bash
+         LIBS=\"lib1 lib2\"
+
+         #Casava 1.5-1.7: 
+         @for lib in $LIBS; do grep -A 3 \"1:N\" $lib | grep -v \"^\\-\\-$\" > \"$lib\"_p1.fastq & grep -A 3 \"2:N\" $lib | grep -v \"^\\-\\-$\" > \"$lib\"_p2.fastq & done@
  
- #Casava 1.8+: 
- @for lib in $LIBS; do grep -A 3 \"/1\" $lib | grep -v \"^\\-\\-$\" | pigz -9 > \"$lib\"_p1.fq.gz & grep -z -A 3 \"/2\" $lib | grep -v \"^\\-\\-$\" | pigz -9 > \"$lib\"_p2.fq.gz & done@
-```
+         #Casava 1.8+: 
+         @for lib in $LIBS; do grep -A 3 \"/1\" $lib | grep -v \"^\\-\\-$\" | pigz -9 > \"$lib\"_p1.fq.gz & grep -z -A 3 \"/2\" $lib | grep -v \"^\\-\\-$\" | pigz -9 > \"$lib\"_p2.fq.gz & done@
+        ```
+        - Select 10M reads assuming 4 line fq format
 
-3. Create subset of 10M reads
+        ```bash
+         head -40000000 file_p1 > subset_file_p1
+        ```
+        - Concatenate left (p1) and right (p2) into two files
 
-```bash
- head -40000000 file_p1 > subset_file_p1
-```
+        ```bash
+         cat *_p1 > species_p1.fq
+         cat *_p2 > species_p2.fq
+        ```
 
-4. Concatenate left (p1) and right (p2) into two files
-
-```bash
- cat *_p1 > species_p1.fq
- cat *_p2 > species_p2.fq
-```
-
-### Assemble with Trinity
-
-1. Export trimmed reads from CLC or use Subset
-
-2. Start trinity run (stranded) - remove SS_lib_type for non stranded
+- Start trinity run (stranded) - remove SS_lib_type for non stranded
 
 ```bash
  /data/tools/trinityrnaseq_r2013-02-25/Trinity.pl --seqType fq --JM 30G --left left.fastq --right right.fastq --SS_lib_type RF --output trinity --CPU 6 --min_kmer_cov 2 > run.log 2>&1 &
 ```
 
-3. Gather stats ( contig n50 )
+- Gather stats ( contig n50 )
 
 ```bash
  /data/tools/trinityrnaseq_r2013-02-25/util/TrinityStats.pl trinity/Trinity.fasta
 ```
 
-### Assemble with CLC
+### 2b. Assemble with CLC
 
-1. Re-import Subset or use full dataset
+- Re-import Subset or use full dataset
 
-2. Run Denovo Assembly
+- Run Denovo Assembly
 
 >De Novo Sequencing -> De Novo Assembly.
 * word length: 54
 * map reads back to contigs
 
-### Clustering
+### 3. Clustering
 
 cluster assembly to reduce redundancy
 
@@ -78,18 +76,19 @@ cluster assembly to reduce redundancy
 /data/tools/cd-hit-v4.5.4-2011-03-07/cd-hit-est -i Trinity.fasta -o Trinity_clustered.fasta -c .95 -n 8
 ```
 
-### Mapping
+### 4. Mapping
 
-1. Import any samples not used in Assembly and Trim
+- Import any samples not used in Assembly and Trim
 
-2. Import Standard Fasta of Transcriptome From CLC or Trinity. Cluster first.
+- Import Standard Fasta of Transcriptome From CLC or Trinity. Cluster first.
 
-3. Run RNA-Seq to map and quantify.
+- Run RNA-Seq to map and quantify.
 
 > Transcriptomics Analysis -> RNA-Seq Analysis -> RNA-Seq Analysis
+* reference without annotations
 * Maximum number of hits: 10
 
-### Preparing Load
+### 5. Generate Functional Annotations using Blast Sequence similarity
 
 1. Export Contigs as fa
 
@@ -102,6 +101,10 @@ blastall -p blastx -d /data/blastdb/TAIR10_pep_20101214.fasta -i contigs.fasta -
 blastall -p blastx -d /data/blastdb/swissprot -i contigs.fasta -e 10e-10 -o uniprot.xml -v 25 -b 25 -a 8 -m 7 -V F -f 14 -F "m S" &
 ```
 
+### 6. Prepare data for Genome Suite import
+
+
+
 3. Export all mappings as .bam and .csv
 
 4. Add MD tags to bam files and sort output
@@ -113,6 +116,10 @@ samtools calmd -u -b $lib.bam Trinity_clustered.fasta | samtools sort - > $lib_s
 Now you a ready to  [Load Sequence Data] (sequence)
 And then you can [Load Your Samples](samples)
 And [Load Your Blast Results](blast)
+
+
+### Genome Reference Analysis
+If an annotated genomic reference is available the process is simplified. Download the sequence from NCBI using CLC or import the genbank, fasta/gff to build a reference sequence with annotations. CLC will try to build transcripts from Exon annotations and requires gene or mRNA in order to perform the mapping and quantitation.
 
 
 ## Fixing CLC Genomic RNA-Seq mappings
