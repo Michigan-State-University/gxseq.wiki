@@ -2,7 +2,109 @@
 This guide shows an example pipeline to analyze RNA-Seq samples using the CLC-Genomics Workbench. The end results can be loaded directly into the Genome Suite for further investigation.
 
 
+h1. DeNovo RNA-Seq analysis with CLC (and Trinity)
 
+h3. Trimming
+
+Import Illumina sequences (100bp, paired end, stranded) to CLC
+ File -> Import -> Illumina
+
+Trim Sequence
+
+ NGS Core Tools -> Trim Sequences.
+* Use Misc/adapter/TruSeqAdapter
+* Remove 5' Terminal nucleotides (6 or 15)
+* Discard reads below length (50)
+* Trimming both strands takes too long
+
+h3. Create a subset
+
+ Export Fastq for each trimmed sample
+ 
+ (right click export  or  ctrl-e)
+
+Split fastq files into each pair: (use zgrep for compressed fq)
+ 
+ LIBS=\"lib1 lib2\"
+
+ Casava 1.5-1.7: 
+ @for lib in $LIBS; do grep -A 3 \"1:N\" $lib | grep -v \"^\\-\\-$\" > \"$lib\"_p1.fastq & grep -A 3 \"2:N\" $lib | grep -v \"^\\-\\-$\" > \"$lib\"_p2.fastq & done@
+ 
+ Casava 1.8+: 
+ @for lib in $LIBS; do grep -A 3 \"/1\" $lib | grep -v \"^\\-\\-$\" | pigz -9 > \"$lib\"_p1.fq.gz & grep -z -A 3 \"/2\" $lib | grep -v \"^\\-\\-$\" | pigz -9 > \"$lib\"_p2.fq.gz & done@
+
+Create subset of 10M reads
+
+ head -40000000 file_p1 > subset_file_p1
+ 
+Concatenate left (p1) and right (p2) into two files
+
+ cat *_p1 > species_p1.fq
+ cat *_p2 > species_p2.fq
+
+h3. Assemble with Trinity
+
+Export from CLC or use Subset
+
+Start trinity run (stranded) - remove SS_lib_type for non stranded
+
+ /data/tools/trinityrnaseq_r2013-02-25/Trinity.pl --seqType fq --JM 30G --left left.fastq --right right.fastq --SS_lib_type RF --output trinity --CPU 6 --min_kmer_cov 2 > run.log 2>&1 &
+
+Gather stats ( contig n50 )
+
+ /data/tools/trinityrnaseq_r2013-02-25/util/TrinityStats.pl trinity/Trinity.fasta
+
+h3. Assemble with CLC
+
+Re-import Subset or use full dataset
+
+Run Denovo Assembly
+
+ De Novo Sequencing -> De Novo Assembly.
+* word length: 54
+* map reads back to contigs
+
+h3. Clustering
+
+cluster assembly to reduce redundancy
+
+ /data/tools/cd-hit-v4.5.4-2011-03-07/cd-hit-est -i Trinity.fasta -o Trinity_clustered.fasta -c .95 -n 8
+
+
+h3. Mapping
+
+Import any samples not used in Assembly and Trim
+
+Import Standard Fasta of Transcriptome From CLC or Trinity. Cluster first.
+
+Run RNA-Seq to map and quantify.
+
+ Transcriptomics Analysis -> RNA-Seq Analysis -> RNA-Seq Analysis
+* Maximum number of hits: 10
+
+h3. Preparing Load
+
+Export Contigs as fa
+ 
+ ctrl-e
+
+Run Blast for annotation. Export as xml. Use TAIR for green plants
+
+ blastall -p blastx -d /data/blastdb/TAIR10_pep_20101214.fasta -i contigs.fasta -e 10e-10 -o tair10.xml -v 25 -b 25 -a 8 -m 7 -V F -f 14 -F "m S" &
+
+Sometimes Uniprot is good too, or maybe NR nucleotide
+
+ blastall -p blastx -d /data/blastdb/swissprot -i contigs.fasta -e 10e-10 -o uniprot.xml -v 25 -b 25 -a 8 -m 7 -V F -f 14 -F "m S" &
+
+Export all mappings as .bam and .csv
+
+ ctrl-e
+
+Add MD tags to bam files and sort output
+
+ samtools calmd -u -b $lib.bam Trinity_clustered.fasta | samtools sort - > $lib_sorted.bam
+
+Now ready to  [Load Sequence Data] (sequence)
 
 
 ## Fixing CLC Genomic RNA-Seq mappings
