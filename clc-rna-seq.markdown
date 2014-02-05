@@ -2,16 +2,16 @@
 This guide shows an example pipeline to analyze RNA-Seq samples using the CLC-Genomics Workbench. The end results can be loaded directly into the Genome Suite for further investigation.
 
 
-h1. DeNovo RNA-Seq analysis with CLC (and Trinity)
+## DeNovo RNA-Seq analysis with CLC (and Trinity)
 
-h3. Trimming
+### Trimming
 
 Import Illumina sequences (100bp, paired end, stranded) to CLC
- File -> Import -> Illumina
+- File -> Import -> Illumina
 
 Trim Sequence
 
- NGS Core Tools -> Trim Sequences.
+>NGS Core Tools -> Trim Sequences.
 * Use Misc/adapter/TruSeqAdapter
 * Remove 5' Terminal nucleotides (6 or 15)
 * Discard reads below length (50)
