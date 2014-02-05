@@ -56,11 +56,11 @@ Add context to Tomcat
 
 Check out the web interface
 
-   host.msu.edu/new-x/
+- host.msu.edu/new-x/
 
 Use tomcat manager to stop/start/reload
 
-   host.msu.edu/manager/
+- host.msu.edu/manager/
 
 
  
