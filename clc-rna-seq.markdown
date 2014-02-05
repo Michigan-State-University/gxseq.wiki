@@ -7,7 +7,7 @@ This guide shows an example pipeline to analyze RNA-Seq samples using the CLC-Ge
 ### Trimming
 
 Import Illumina sequences (100bp, paired end, stranded) to CLC
-- File -> Import -> Illumina
+> File -> Import -> Illumina
 
 Trim Sequence
 
@@ -15,7 +15,6 @@ Trim Sequence
 * Use Misc/adapter/TruSeqAdapter
 * Remove 5' Terminal nucleotides (6 or 15)
 * Discard reads below length (50)
-* Trimming both strands takes too long
 
 h3. Create a subset
 
