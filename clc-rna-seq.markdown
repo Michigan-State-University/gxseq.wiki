@@ -1,0 +1,2 @@
+# CLC RNA-Seq Pipeline
+This guide shows an example pipeline to analyze RNA-Seq samples using the CLC-Genomics Workbench. The end results can be loaded directly into the Genome Suite for further investigation.
