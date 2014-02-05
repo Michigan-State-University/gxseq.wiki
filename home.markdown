@@ -8,6 +8,8 @@
 
 [Adding Blast Databases] (blast)
 
+[CLC Pipeline for RNA-Seq] (clc-rna-seq)
+
 [Loading ChIP-Seq peak data](peaks) TODO
 
 [Integrating with KBase Storage] (kbase) TODO
