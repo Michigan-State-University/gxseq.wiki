@@ -12,6 +12,8 @@
 
 [CLC Pipeline for RNA-Seq] (clc-rna-seq)
 
+[Adding a new Solr instance (tomcat)] (new-tomcat-solr)
+
 [Loading ChIP-Seq peak data](peaks) TODO
 
 [Integrating with KBase Storage] (kbase) TODO
