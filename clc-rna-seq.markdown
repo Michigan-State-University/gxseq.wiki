@@ -17,13 +17,17 @@ thor assembly:dump_gene_coords -a $ASM_ID -o gene_loc.txt
 
 2. A fasta file of the chromosome sequence. Grab from initial source or download from the site at Sequence -> Search Indexed with:
 
-         samtools faidx
+```bash
+samtools faidx
+```
 
 ### Steps
 
 1. Index the Chromosome sequence with samtools
 
-         samtools faidx chrom_file.fa
+```bash
+samtools faidx chrom_file.fa
+```
 
 2. Run the gene2chr script
 
