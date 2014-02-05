@@ -8,6 +8,8 @@
 
 [Adding Blast Databases] (blast)
 
+[Adding custom annotations] (custom-anno)
+
 [CLC Pipeline for RNA-Seq] (clc-rna-seq)
 
 [Loading ChIP-Seq peak data](peaks) TODO
