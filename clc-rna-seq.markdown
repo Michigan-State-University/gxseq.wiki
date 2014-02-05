@@ -116,7 +116,20 @@ And [Load Your Blast Results](blast)
 ---
 
 ### Reference Genome Analysis
-If an annotated genomic reference is available the process is simplified. Download the sequence from NCBI using CLC or import the genbank, fasta/gff to build a reference sequence with annotations. CLC will try to build transcripts from Exon annotations and requires gene or mRNA in order to perform the mapping and quantitation.
+If an annotated genomic reference is available the process is simplified.
+
+#### 1. Setup the reference
+
+Download the sequence from NCBI using CLC or import a genbank or fasta/gff to build a reference sequence with annotations. CLC will try to build transcripts from Exon annotations and requires gene or mRNA in order to perform the mapping and quantitation.
+
+#### 2. Map Reads
+
+- Import sample data and trim/filter on quality and adapter.
+- Run RNA-Seq to map and quantify.
+
+> Transcriptomics Analysis -> RNA-Seq Analysis -> RNA-Seq Analysis
+* reference with annotations
+* Maximum number of hits: 10
 
 
 ## Fixing CLC Genomic RNA-Seq mappings
