@@ -43,7 +43,7 @@ Create new tomcat config
 ```
 
 ```
-# Change
+# change to
   docBase="/opt/solr/example/solr/apache-solr-3.6.2.war"
   value="/opt/solr/example/solr"
 ```
