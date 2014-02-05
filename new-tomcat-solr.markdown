@@ -30,9 +30,9 @@ vi /opt/solr/new_x/solr/conf/solrconfig.xml
 ```
 
 ```
-# ~ line 68  <datDir>
+# near line 68
  <dataDir>${solr.data.dir:/opt/solr/example/solr/data}</dataDir>
- # change to
+# change to
  <dataDir>${solr.data.dir:/opt/solr/new_x/solr/data}</dataDir>
 ```
 Create new tomcat config
