@@ -1,6 +1,7 @@
 # CLC RNA-Seq Pipeline
 This guide shows an example pipeline to analyze RNA-Seq samples using the CLC-Genomics Workbench. The end results can be loaded directly into the Genome Suite for further investigation.
 
+---
 
 ## DeNovo RNA-Seq analysis with CLC (and Trinity)
 
@@ -112,8 +113,9 @@ Now you a ready to  [Load Sequence Data] (sequence)
 And then you can [Load Your Samples](samples)
 And [Load Your Blast Results](blast)
 
+---
 
-### Genome Reference Analysis
+### Reference Genome Analysis
 If an annotated genomic reference is available the process is simplified. Download the sequence from NCBI using CLC or import the genbank, fasta/gff to build a reference sequence with annotations. CLC will try to build transcripts from Exon annotations and requires gene or mRNA in order to perform the mapping and quantitation.
 
 
