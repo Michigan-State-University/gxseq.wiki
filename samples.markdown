@@ -49,10 +49,10 @@ Expression will work on Gene annotations by default. To use a different annotati
 -f "Mrna"
 ```
 	
-By default the columns are id, count, unique count and normalized count in order (1,2,3,4). You can supply custom columns with -i, - c, -q, and -n. Id and normalized count are required, to leave -c or -q empty supply a -1. 
+By default the columns are id, count, unique count and normalized count in order (1,2,3,4). You can supply custom columns with -i, - c, -q, and -n. Id and normalized count are required, to leave -c or -q empty supply a 0. 
 
 ```	
- -i 1 -c 4 -q -1 -n 2
+ -i 1 -c 4 -q 0 -n 2
 ```
 	
 Add the -h flag to note a header that needs skipping. And use the --no-index flag to skip indexing (for bulk loads)
