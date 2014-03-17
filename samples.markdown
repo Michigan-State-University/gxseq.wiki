@@ -54,5 +54,7 @@ By default the columns are id, count, unique count and normalized count in order
 ```
 	
 Add the -h flag to note a header that needs skipping. And use the --no-index flag to skip indexing (for bulk loads)
-	
-	-h --no_index
+
+```	
+ -h --no_index
+```
