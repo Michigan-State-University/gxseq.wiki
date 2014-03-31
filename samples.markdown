@@ -37,7 +37,7 @@ with a locus_tag on the sample's bioentry. The loader expects 3 columns. Id, Cou
 
 Supply the command with the expression file and sample name or ID.
 	
-	thor expression:load sample_1.csv -e sample_1 --assembly_id 3
+	thor expression:load sample_1.csv --sample sample_1 --assembly_id 3
 
 If the ids in the file don't match locus tags in the database supply a concordance file
 	
@@ -46,7 +46,7 @@ If the ids in the file don't match locus tags in the database supply a concordan
 Expression will work on Gene annotations by default. To use a different annotation supply use:
 
 ```	
--f "Mrna"
+-f "mRNA"
 ```
 	
 By default the columns are id, count, unique count and normalized count in order (1,2,3,4). You can supply custom columns with -i, - c, -q, and -n. Id and normalized count are required, to leave -c or -q empty supply a 0. 
