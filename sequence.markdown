@@ -1,4 +1,4 @@
-# Adding Assemblies ( Genomes and Transcriptomes )
+# Adding Assemblies
 
 ## Before Loading Sequence
 
