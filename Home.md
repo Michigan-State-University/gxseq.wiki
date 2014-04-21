@@ -2,21 +2,22 @@
 
 [Installation and Configuration] (install-config)
 
+[Adding a new Solr instance to tomcat] (new-tomcat-solr)
+
+[API Access] (api)
+
+#### Loading Data
 [Adding new Assemblies] (sequence)
 
-[Loading samples (Bam/Wig/VCF)](samples)
+[Adding samples (Bam/Wig/VCF)](samples)
 
-[Adding Blast Databases] (blast)
+[Adding Blast Reports] (blast)
 
 [Adding custom annotations] (custom-anno)
-
+***
 [CLC Pipeline for RNA-Seq] (clc-rna-seq)
 
-[Adding a new Solr instance (tomcat)] (new-tomcat-solr)
 
-[Loading ChIP-Seq peak data](peaks) TODO
-
-[Integrating with KBase Storage] (kbase) TODO
 
 ## General Process for New Data
 1. Load Sequence
@@ -74,7 +75,6 @@ Load Multiple Samples and Expression
 Run a blastx
 
 	blastall -p blastx -d /data/blastdb/swissprot -i contigs.fasta -e 10e-10 -o uniprot.xml -v 25 -b 25 -a 8 -m 7 -V F -f 14 -F "m S" &
-
 
 
 
