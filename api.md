@@ -40,3 +40,22 @@ GET /assemblies.json
 You must include your cookie to be authenticated.
 POST /samples.json
 
+```json
+{
+  'sample' : {
+    'type': 'RnaSeq',
+    'assembly_id': 10200,
+    'group_id': 10100,
+    'name': 'Sample123',
+    'description': 'blahblahblah',
+    'traits_attributes': [
+      {'key': 'Trait1', 'value': 'asdf'},
+      {'key': 'Trait2', 'value': 'asdf'},
+    ],
+    'assets_attributes': [
+      {'type': 'Bam', 'local_path': '/path/to/data'},
+      {'type': 'BigWig', 'local_path': '/path/to/data'}
+    ]
+  }
+}
+```
