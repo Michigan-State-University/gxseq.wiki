@@ -37,8 +37,11 @@ GET /assemblies.json
 ```
 
 ### Samples
-
 POST /samples.json
+
+Valid Sample Types: ChipChip, ChipSeq, ReSeq, RnaSeq, Variant
+
+Valid Asset Types: Bam, BigWig, ForwardBigWig, ReverseBigWig, TabixVcf, Vcf, Wig
 
 ```json
 {
