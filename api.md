@@ -53,7 +53,7 @@ POST /samples.json
       {"key": "Trait2", "value": "asdf"},
     ],
     "assets_attributes": [
-      {"tyep": "Bam", "local_path": "/path/to/data"},
+      {"type": "Bam", "local_path": "/path/to/data"},
       {"type": "BigWig", "local_path": "/path/to/data"}
     ]
   }
