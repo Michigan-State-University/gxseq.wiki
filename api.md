@@ -1,5 +1,5 @@
 ### Login
-Save the cookie for subsequent requests.
+Save the cookie for subsequent requests. You must include your cookie to be authenticated.
 
 POST /users/sign_in
 
@@ -37,7 +37,6 @@ GET /assemblies.json
 ```
 
 ### Samples
-You must include your cookie to be authenticated.
 
 POST /samples.json
 
