@@ -2,8 +2,6 @@
 
 [Installation and Configuration] (install-config)
 
-[Adding a new Solr instance to tomcat] (new-tomcat-solr)
-
 [API Access] (api)
 
 #### Loading Data
