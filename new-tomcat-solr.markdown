@@ -1,4 +1,4 @@
-# New Solr Instance (glbrc03.bch.msu.edu)
+# New Solr Instance
 
 Making a new instance in tomcat.
 
