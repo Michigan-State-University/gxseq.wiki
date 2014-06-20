@@ -32,7 +32,7 @@ Then run thor annotation:load
 
 For example:
 
-        thor annotation:load myProduct.txt -i 1 -c 2 -n 'Product' -o 'Annotation Tags' -a $ASSEMBLY_ID -h -1 'NAME' -f 'mRNA'
+        thor annotation:load myProduct.txt -i 1 -c 2 -n 'Product' -o 'Annotation Tags' -a $ASSEMBLY_ID -h -q 'NAME' -f 'mRNA'
  
 ## Annotate by blast hit ID
 Adds new functional annotations to features using the best hit ID from loaded blast reports. For example, a DeNovo assembly with a TAIR10 blast report can be annotated using a text file with TAIR10 ID's.
