@@ -1,6 +1,6 @@
 # Custom Annotation
 
-Several tasks are available to add customized annotations from csv or tab delimited files. After adding new annotations don't forget to re-index the features
+These tasks are available to add customized annotations from csv or tab delimited files. After adding new annotations don't forget to re-index the features
 
         thor assembly:reindex
 
