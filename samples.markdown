@@ -1,10 +1,11 @@
 # Sample Data
 
-## Loading A Concordance Set
+## Concordance Sets
+You are required to choose a concordance set for every sample. The concordance set allows aliasing between database IDs and file IDs. Database IDs are generated during assembly creation and may not always match sample file IDs. For example, an E.Coli sequence loaded from genbank files with accession U0096 may not match your sample's BAM file if it used the id 'MT203' instead.
 
-A default concordance set will be created using sequence accessions. If your sample data is not correlated to the sequence accession, you need to load a new Concordance Set. An Assembly can have multiple Concordance Sets. They are assigned to each sample to manage id references.
+A default concordance set will be created with database IDs. If your sample data does not match these IDs, you need to load a new Concordance Set. These are created from simple tab-delimited file format with one line per sequence and two columns: OutsideSampleId	DatabaseAccession
 
-If you use the --prefix option the sequence loader will generate a concordance file. The file is a simple tab-delimited format with one line per sequence and two columns: OutsideSampleId	DatabaseAccession
+If you used the --prefix option when loading sequence the task will generate a concordance file. Do not forget to load this concordance file.
 
 First find out the assembly id for your species / strain / version
 
