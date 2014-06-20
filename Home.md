@@ -28,8 +28,8 @@
     - formatdb -i file -p F -o T  (in lib/data/blastdb)
 5. Load Samples
     - [concordance:load](samples)
-    - [sample:create](samples)
-    - [expression:load](samples)
+    - [sample:create](samples#loading-samples)
+    - [expression:load](samples#loading-expression)
 6. Restart
     - touch tmp/restart.txt
 
