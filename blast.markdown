@@ -1,9 +1,9 @@
 # Managing Blast Databases
 
 
-## Loading A Blast Database
+## Loading A BLAST Database
 
-The Blast Database can be linked to Blast Reports from Assemblies and allows users to run custom blasts.
+The BLAST Database can be linked to BLAST Reports from Assemblies and allows users to run custom blasts.
 It can be created through the admin UI or command line with:
 
 	thor blast:create_db --link "www.outside_url.com/sequence/direct/link/" --abbreviation "blast_db2" --description "New Blast database" --taxon_id 444
@@ -12,6 +12,12 @@ You can list stored databases to get more information
 
 	thor blast:list_db
 
+## BLAST User Interface
+BLAST Databases are also listed in the BLAST tool for users. This listing is authorized with group privileges. The fasta sequence of this database must be formatted and placed under lib/data/blast_db to allow sequence searches. The blast database attribute 'filepath' defines the name used to find formatted blast databases.
+
+        mv blast_db.fasta lib/data/blast_db
+        cd lib/data/blast_db
+        formatdb -i lib/data/blast_db -o T -p F (T for protein)
 
 ## Loading Blast Reports
 
