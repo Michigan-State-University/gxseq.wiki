@@ -20,19 +20,17 @@
 ## General Process for New Data
 1. Load Sequence
     - [sequence:load](sequence)
-2. Load Concordance Set for new Assembly (if needed)
-    - [concordance:load](samples)
 3. Load BLAST reports
     - [blast:create_db](blast)
     - [blast:create_run](blast#loading-blast-reports)
-4. Dump blast database
+4. Setup BLAST GUI
     - [sequence:dump_features](blast#blast-user-interface)
-5. Format BLAST db for GUI
     - formatdb -i file -p F -o T  (in lib/data/blastdb)
-6. Load Samples
+5. Load Samples
+    - [concordance:load](samples)
     - [sample:create](samples)
     - [expression:load](samples)
-5. Restart
+6. Restart
     - touch tmp/restart.txt
 
 ## Common Commands
