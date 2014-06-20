@@ -22,11 +22,11 @@
     - [sequence:load](sequence)
 2. Load Concordance Set for new Assembly (if needed)
     - [concordance:load](samples)
-3. Load BLAST reports (if needed)
+3. Load BLAST reports
     - [blast:create_db](blast)
     - [blast:create_run](blast#loading-blast-reports)
-4. Dump blast database (if needed)
-    - sequence:dump_features
+4. Dump blast database
+    - [sequence:dump_features](blast#blast-user-interface)
 5. Format BLAST db for GUI
     - formatdb -i file -p F -o T  (in lib/data/blastdb)
 6. Load Samples
