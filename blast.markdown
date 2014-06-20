@@ -19,7 +19,7 @@ BLAST Databases are also listed in the BLAST tool for users. This listing is aut
         cd lib/data/blast_db
         formatdb -i lib/data/blast_db -o T -p F (T for protein)
 
-If you don't have a fasta file of genes/proteins you can generate one from loaded assemblies. (If they have annotations). Use sequence:dump_features to export sequence regions for a specified feature along with definitions in FASTA format.
+If you don't have a fasta file of genes/proteins you can generate one from a loaded assembly. Use sequence:dump_features to export sequence regions for a specified feature along with definitions in FASTA format.
 
         thor sequence:dump_features -f 'Gene' -a $ASSEMBLY_ID -o myFile.fasta -d 'description' 
 
