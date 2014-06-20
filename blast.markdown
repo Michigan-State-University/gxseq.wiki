@@ -19,6 +19,8 @@ BLAST Databases are also listed in the BLAST tool for users. This listing is aut
         cd lib/data/blast_db
         formatdb -i lib/data/blast_db -o T -p F (T for protein)
 
+If you don't have the fasta file of Genes/Proteins available you can generate one from loaded assemblies. (If they have annotations). Use annotation:dump_blast to export sequence regions for a specified feature along with a definition for that feature.
+
 ## Loading Blast Reports
 
 Blast Reports can be added to the features of an assembly. They are tied to a Blast Database. They also need an assembly_id and the type of feature. Blast reports from the same sequence database are grouped together and loaded as a Blast Run.
