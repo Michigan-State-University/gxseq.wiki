@@ -61,7 +61,3 @@ Then use thor annotation:tag_blast
 For example:
 
         thor annotation:tag_blast TAIR_file.csv -a 'Pathway' -o 'LabName' -h -i 1 -c 2 -b $BLAST_RUN_ID
-
-Fix the Tair defs to remove unwanted parts
-
-        thor blast:fix_tair -a $ASM_ID -b $BLAST_RUN_ID
