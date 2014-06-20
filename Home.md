@@ -24,7 +24,7 @@
     - [concordance:load](samples)
 3. Load BLAST reports (if needed)
     - [blast:create_db](blast)
-    - [blast:create_run](blast)
+    - [blast:create_run](blast#loading-blast-reports)
 4. Dump blast database (if needed)
     - sequence:dump_features
 5. Format BLAST db for GUI
