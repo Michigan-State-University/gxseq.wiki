@@ -1,6 +1,8 @@
-# Ohlrogge Annotation
+# Custom Annotation
 
-## Custom Annotation of Green plant Transcriptomes with TAIR blast results
+Several tasks are available to add customized annotations using csv or tab delimited files.
+
+## Add annotations using blast hit ID
 
 Get the Assembly Id
 
