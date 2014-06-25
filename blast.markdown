@@ -25,9 +25,9 @@ If you don't have a fasta file of genes/proteins you can generate one from a loa
 
 ## Loading Blast Reports
 
-Blast Reports can be added to the features of an assembly. They are tied to a Blast Database. They also need an assembly_id and the type of feature. Blast reports from the same sequence database are grouped together and loaded as a Blast Run.
+Blast Reports can be added to the features of an assembly. They are tied to a Blast Database. They also need an assembly_id and the type of feature. Blast reports from the same sequence database are grouped together and loaded as a Blast Run. If the index is up to date you can add '-u' to speed up the data load.
 
-	thor blast:create_run blast.xml --assembly_id 3 --feature_type "mRNA" -b 2
+	thor blast:create_run blast.xml --assembly_id 3 --feature_type "mRNA" -b 2 -u
 
 If the id's in a blast file do not match the locus tags in the database, supply a concordance file
 	
