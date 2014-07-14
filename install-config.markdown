@@ -1,19 +1,34 @@
 # Installation
 The Genome Suite is a standard Ruby on Rails application. It can be run locally on a mac or linux computer. Deploying a production ruby on rails application is beyond the scope of this document. See http://rubyonrails.org/deploy
 
+## Requirements
+####Ruby
 To run the application you must have a working ruby interpreter and rubygems installed. We recommend using RVM for environment managment. http://rvm.io/
+####Gems
+Some of the rubygems will compile locally to your machine during installation. Make sure to install libpng, sqlite and gcc through your package manager.
+```
+yum install libpng
+yum install sqlite-devel
+yum install gcc
+```
+The command _bundle install_ will download and compile the rubygems. If you run into errors during this step look closely at the output to see if additional libraries are missing from your system.
+####Java
+The text indexer is a java application and requires a Java Runtime Environment (JRE).
+http://www.oracle.com/technetwork/java/javase/downloads/index.html
 
 ## Quick start for personal use, and development
 The following commands will get you up and running. First, download and extract the code, then navigate to the root directory
 
 ```bash
+# Install Gems
+bundle install
+
 # Set up the default configuration files
 cp config/settings.yml.sample config/settings.yml
 cp config/database.yml.sample config/database.yml
 cp config/ldap.yml.sample config/ldap.yml
 cp config/sunspot.yml.sample config/sunspot.yml
-# Install Gems
-bundle install
+
 # set up database tables and default user
 rake db:migrate
 ```
@@ -33,7 +48,7 @@ pass: secret
 
 ### Configuration Details
 
-The application is configured using settings files in the config/ directory. Most setting files are YAML formatted: *.yml. Example files are provided as *.yml.sample. You must create each of the following setting files. Simply copy the sample files for a quick start.
+The application is configured using settings files in the config/ directory. Most setting files are YAML formatted: *.yml. Example files are provided as *.yml.sample. You must create each of the following setting files. Simply copy the sample files for a quick start. More details are provided in the file comments.
 
 - _settings.yml_
 Application specific configuration settings are placed in this file including locations for third party binaries and administrator information.
@@ -120,7 +135,6 @@ seqfeature_qualifier_value -> value is a string field with a maximum of 4000 cha
 Left and Right nested set values for Taxon are NOT maintained during sequence load or default taxonomy load. Use taxonomy:load --nested_set if they are required.
 
 Taxon has an extra 'non_ncbi' column. When custom taxon names are inserted during sequence load, this column is set to 1. These taxon items are ignored during subsequent taxonomy:load runs and will not be deleted/updated.
-
 
 
 
