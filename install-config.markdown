@@ -93,11 +93,11 @@ Some of the long running tasks are sent to Delayed Job: https://github.com/colle
 
 At least one background worker must be running on the server to process jobs. To start delayed job:
 ```
-RAILS_ENV=production script/delayed_job start
+script/delayed_job start
 ```
 For multiple workers:
 ```
-RAILS_ENV=production script/delayed_job start -n 3
+script/delayed_job start -n 3
 ```
 
 ### Blast
