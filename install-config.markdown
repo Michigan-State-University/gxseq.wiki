@@ -100,10 +100,12 @@ For multiple workers:
 script/delayed_job start -n 3
 ```
 
-### Blast
-When Sequence is loaded a corresponding Blast database can be generated. This database will then be available through the tools->blast interface for custom blast searches. To enable this feature, :blast_path must be set in config/settings.yml.
+### BLAST
+When Sequence is loaded a corresponding Blast database can be generated. This database will then be available through the tools->blast interface for custom blast searches.
 
-in the blast_path/ directory the following executables must be present:
+To enable this feature _:blast_path_ must be set in settings.yml.
+
+The blast_path/ directory must have the following executables:
 - formatdb
 - blastall
 
