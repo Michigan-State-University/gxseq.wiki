@@ -16,7 +16,7 @@ The command _bundle install_ will download and compile the rubygems. If you run 
 The text indexer is a java application and requires a Java Runtime Environment (JRE).
 http://www.oracle.com/technetwork/java/javase/downloads/index.html
 
-## Quick start for personal use, and development
+## Quick start for personal use
 The following commands will get you up and running. First, download and extract the code, then navigate to the root directory
 
 ```bash
