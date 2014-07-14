@@ -3,7 +3,7 @@ The Genome Suite is a standard Ruby on Rails application. It can be run locally 
 
 To run the application you must have a working ruby interpreter and rubygems installed. We recommend using RVM for environment managment. http://rvm.io/
 
-## Quick start for personal use, testing and development
+## Quick start for personal use, and development
 The following commands will get you up and running. First, download and extract the code, then navigate to the root directory
 
 ```bash
