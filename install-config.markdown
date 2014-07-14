@@ -114,10 +114,10 @@ http://blast.ncbi.nlm.nih.gov/Blast.cgi?CMD=Web&PAGE_TYPE=BlastDocs&DOC_TYPE=Dow
 
 
 ### Bedtools
-The bedtools utilities will be used to convert Bam datafiles to Bedgraph format if present
+The bedtools utilities will be used to convert Bam datafiles to Bedgraph format.
 To enable this feature the bedtools_path must be set in config/settings.yml
 
-in the bedtools_path/ directory the following executable must be present:
+The bedtools_path/ directory must have the following executable:
 - genomeCoverageBed
 
 For more information about installing and using bedtools see:
