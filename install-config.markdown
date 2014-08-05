@@ -3,15 +3,18 @@ The Genome Suite is a standard Ruby on Rails application. It can be run locally 
 
 ## Requirements
 ####Ruby
-To run the application you must have a working ruby interpreter and rubygems installed. We recommend using RVM for environment managment. http://rvm.io/
+To run the application you must have a working ruby interpreter (ruby-1.9.3) and rubygems installed. We recommend using RVM for environment management. http://rvm.io/
+
 ####Gems
-Some of the rubygems will compile locally to your machine during installation. Make sure to install libpng, sqlite and gcc through your package manager.
+Some of the rubygems will compile locally to your machine during installation. Make sure to install libpng, sqlite, ncurses and gcc through your package manager.
 ```
 yum install libpng
 yum install sqlite-devel
 yum install gcc
+yum install ncurses-devel
 ```
 The command _bundle install_ will download and compile the rubygems. If you run into errors during this step look closely at the output to see if additional libraries are missing from your system.
+
 ####Java
 The text indexer is a java application and requires a Java Runtime Environment (JRE).
 http://www.oracle.com/technetwork/java/javase/downloads/index.html
