@@ -6,14 +6,31 @@ The Genome Suite is a standard Ruby on Rails application. It can be run locally 
 To run the application you must have a working ruby interpreter (ruby-1.9.3) and rubygems installed. We recommend using RVM for environment management. http://rvm.io/
 
 ####Gems
-Some of the rubygems will compile locally to your machine during installation. Make sure to install libpng, sqlite, ncurses and gcc through your package manager.
+The command _bundle install_ will download and compile the rubygems. Some of the rubygems will compile locally to your machine during installation. Most required libraries will be installed by default but commonly missing items include: libpng, sqlite-devel, ncurses-devel and gcc. If you run into errors during this step look closely at the output to see if additional libraries are missing from your system.
+
+**Redhat / CentOS**
 ```
 yum install libpng
 yum install sqlite-devel
 yum install gcc
 yum install ncurses-devel
 ```
-The command _bundle install_ will download and compile the rubygems. If you run into errors during this step look closely at the output to see if additional libraries are missing from your system.
+**OSX**
+
+The default compiler on OSX conflicts with the required ruby version and gems. Use RVM to install ruby-1.9.3 and it will automatically install homebrew and gcc46.
+
+Make gcc46 default by adding a symlink and placing it in the PATH env variable. Use the brew command to install missing packages
+
+```
+# OSX Mavericks
+brew install libpng
+# use symlink and PATH to make homebrew/gcc46 default
+cd /usr/local/opt/gcc46/bin/
+ln -s gcc-4.6 gcc
+# Edit ~/.bash_profile - place gcc at beginning of path
+PATH=/usr/local/opt/gcc46/bin:$PATH
+export PATH
+```
 
 ####Java
 The text indexer is a java application and requires a Java Runtime Environment (JRE).
@@ -138,7 +155,6 @@ SEQFEATURE_QUALIFIER_VALUE.VALUE is a string field with a maximum of 4000 charac
 Left and Right nested set values for Taxon are not maintained during sequence load or default taxonomy load. Use taxonomy:load --nested_set if they are required.
 
 Taxon has an extra 'non_ncbi' column. When custom taxon names are inserted during sequence load, this column is set to 1. These taxon items are ignored during subsequent taxonomy:load runs and will not be deleted or updated.
-
 
 
 
