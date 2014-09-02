@@ -63,6 +63,7 @@ Valid Asset Types: Bam, BigWig, ForwardBigWig, ReverseBigWig, TabixVcf, Vcf, Wig
 }
 
 ```
+### Sample Expression
 POST /samples/:id/add_counts.json
 
 ```json
