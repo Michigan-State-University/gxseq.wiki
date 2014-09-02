@@ -50,7 +50,7 @@ Valid Asset Types: Bam, BigWig, ForwardBigWig, ReverseBigWig, TabixVcf, Vcf, Wig
     "assembly_id": 10200,
     "group_id": 10100,
     "name": "Sample123",
-    "description": "blahblahblah",
+    "description": "Interesting descriptive paragraph",
     "traits_attributes": [
       {"key": "Trait1", "value": "asdf"},
       {"key": "Trait2", "value": "asdf"},
@@ -59,6 +59,29 @@ Valid Asset Types: Bam, BigWig, ForwardBigWig, ReverseBigWig, TabixVcf, Vcf, Wig
       {"type": "Bam", "local_path": "/path/to/data"},
       {"type": "BigWig", "local_path": "/path/to/data"}
     ]
+  }
+}
+
+```
+POST /samples/:id/add_counts.json
+
+Valid Sample Types:
+Valid Asset Types:
+
+```json
+{
+  "count_table" : {
+    "local_path": "/path/to/data",
+    "feature": "Gene",
+    "key": "locus_tag",
+    "options": {
+      "i": 1,
+      "n": 2,
+      "c": 3,
+      "q": 4,
+      "h": true,
+      "s": false
+    }
   }
 }
 ```
