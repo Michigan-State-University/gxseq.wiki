@@ -65,9 +65,6 @@ Valid Asset Types: Bam, BigWig, ForwardBigWig, ReverseBigWig, TabixVcf, Vcf, Wig
 ```
 POST /samples/:id/add_counts.json
 
-Valid Sample Types:
-Valid Asset Types:
-
 ```json
 {
   "count_table" : {
