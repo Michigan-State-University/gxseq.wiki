@@ -27,7 +27,7 @@ Load Multiple Samples and Expression
 	CONCORD_ID=1001;		//Sample concordance id
 	CONCORD_FILE=concordance.txt; //Concordance file for expression
 	
-	for x in $LIBS; do echo $x; thor sample:create -t RnaSeq -n $x -a $ASM_ID -c $CONCORD_ID -g "admin" -f Bam:./$x.bam; thor expression:load ./$x.csv -e $x -a $ASM_ID -f 'Mrna' -q 4 -c 5 -n 2 -h -d $CONCORD_FILE --no_index; done
+	for x in $LIBS; do echo $x; thor sample:create -t RnaSeq -n $x -a $ASM_ID -c $CONCORD_ID -g "admin" -f Bam:./$x.bam; thor expression:load ./$x.csv --sample $x -a $ASM_ID -f 'Mrna' -n 6 -q 7 -c 8 -h -d $CONCORD_FILE --no_index; done
 ```
 
 Run a blastx
