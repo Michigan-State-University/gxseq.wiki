@@ -106,7 +106,7 @@ blastall -p blastx -d /data/blastdb/swissprot -i contigs.fasta -e 10e-10 -o unip
 4. Add MD tags to bam files and sort output
 
 ```bash
-samtools calmd -u -b $lib.bam Trinity_clustered.fasta | samtools sort - - > $lib_sorted.bam
+samtools calmd -u -b $lib.bam Trinity_clustered.fasta | samtools sort -f - $lib_sorted.bam
 ```
 
 Now you a ready to  [Load Sequence Data] (sequence)
