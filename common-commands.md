@@ -1,6 +1,3 @@
-
-## Common Commands
-
 Print bam Names in Dir
 
 ```bash
